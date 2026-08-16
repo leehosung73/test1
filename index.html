@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>할 일 관리</h1>
+      <p class="header-date" id="today-label"></p>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>오늘의 할 일</h2>
+        <span class="badge" id="today-count">0</span>
+      </div>
+      <ul id="today-list" class="task-list"></ul>
+      <p id="today-empty" class="empty-message">오늘 예정된 할 일이 없습니다.</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="open-modal-btn" class="btn btn-primary">+ 새로운 할 일 추가</button>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>전체 할 일</h2>
+        <span class="badge" id="all-count">0</span>
+      </div>
+      <ul id="all-list" class="task-list"></ul>
+      <p id="all-empty" class="empty-message">등록된 할 일이 없습니다. 새 할 일을 추가해보세요.</p>
+    </section>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">새로운 할 일</h2>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="닫기">&times;</button>
+      </div>
+      <form id="task-form">
+        <div class="form-group">
+          <label for="task-title">제목</label>
+          <input type="text" id="task-title" placeholder="할 일 제목을 입력하세요" required maxlength="100">
+        </div>
+        <div class="form-group">
+          <label for="task-detail">상세 내용</label>
+          <textarea id="task-detail" rows="4" placeholder="할 일에 대한 상세 내용을 입력하세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="task-date">일자</label>
+          <input type="date" id="task-date" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-btn" class="btn btn-secondary">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detail-modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="detail-modal-title" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="detail-modal-title">할 일 상세</h2>
+        <button type="button" id="close-detail-modal-btn" class="icon-btn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="form-group">
+          <label for="detail-task-title">제목</label>
+          <input type="text" id="detail-task-title" readonly>
+        </div>
+        <div class="form-group">
+          <label for="detail-task-detail">상세 내용</label>
+          <textarea id="detail-task-detail" rows="4" readonly></textarea>
+        </div>
+        <div class="form-group">
+          <label for="detail-task-date">일자</label>
+          <input type="date" id="detail-task-date" readonly>
+        </div>
+        <div class="modal-actions modal-actions-detail">
+          <div class="modal-actions-left">
+            <button type="button" id="detail-edit-btn" class="btn btn-secondary">상세 정보 편집</button>
+            <button type="button" id="detail-toggle-done-btn" class="btn btn-secondary">완료하기</button>
+          </div>
+          <button type="button" id="detail-close-btn" class="btn btn-primary">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
